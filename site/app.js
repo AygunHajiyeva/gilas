@@ -647,6 +647,19 @@ const drawTasks = () => {
     const el = $(field); el.focus({ preventScroll: true }); (el.closest('fieldset,.f,.who,.mine') || el).scrollIntoView({ block: 'center', behavior: 'smooth' });
   });
 };
+// one photo is enough: the avatar's photo is the profile picture too, until the person adds another or removes it
+let borrowing = false;
+async function photoFromAvatar(p) {
+  if (borrowing || !p.avatar || p.photo || p.noPhoto) return;
+  borrowing = true;
+  try {
+    const from = p.avatar, im = new Image(); im.src = from.img; await im.decode();
+    const img = await avatar.badge(await createImageBitmap(im));
+    if (!img || p !== state.profile || p.avatar !== from || p.photo || p.noPhoto) return;
+    p.photo = img; save();
+    if ($('.who') && !document.activeElement?.closest('#me')) drawProfile();
+  } catch {} finally { borrowing = false; }
+}
 function drawProfile() {
   const p = state.profile;
   view.innerHTML = `<div class="pale"><div class="in">
@@ -694,7 +707,8 @@ function drawProfile() {
   };
   avatarBox($('.mine .av'), () => { drawProfile(); toast('Your photo is ready. Press “On me” on a look.'); });
   if ($('#noavatar')) $('#noavatar').onclick = () => { forgetMade(); p.avatar = null; save(); drawProfile(); };
-  if ($('#nophoto')) $('#nophoto').onclick = () => { p.photo = ''; save(); drawProfile(); };
+  if ($('#nophoto')) $('#nophoto').onclick = () => { p.photo = ''; p.noPhoto = true; save(); drawProfile(); };
+  photoFromAvatar(p);
   $('#logout').onclick = async () => { 
     if (!await sync()) return toast('No connection. Try again, so your last changes are not lost.');
     await signOut(); toast('Signed out. Your wardrobe is waiting for you.');
