@@ -320,7 +320,7 @@ const PROBLEMS = {
 // the person's photo with a button to change it, or a button to add one; done() runs after a new photo
 function avatarBox(box, done) {
   const p = state.profile, pick = (label, look) => `<label class="${look} pick">${label}<input type="file" accept="image/*" aria-label="A photo of you"></label>`;
-  box.innerHTML = `${p.avatar ? `<div class="figure"><img src="${esc(p.avatar.img)}" alt="You"></div>${pick('Change the photo', 'link')}` : `${pick('Add my photo', 'btn')}<p class="note">Your face clear, looking at the camera. A full-body photo works best. It’s sent to an AI at Cloudflare that dresses you.</p>`}<p class="wrong" role="status"></p>`;
+  box.innerHTML = `${p.avatar ? `<div class="figure"><img src="${esc(p.avatar.img)}" alt="You"></div>${pick('Change the photo', 'link')}` : pick('Add my photo', 'btn')}<p class="wrong" role="status"></p>`;
   $('input', box).onclick = () => { avatar.load().catch(() => {}); };   // gets the face finder ready while a photo is being chosen
   $('input', box).onchange = async e => {
     const file = e.target.files[0], say = text => { $('.wrong', box).textContent = text; e.target.value = ''; }; if (!file) return;
