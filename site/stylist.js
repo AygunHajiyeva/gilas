@@ -7,7 +7,14 @@ const EVENTS = {
   'Birthday': { dressy: 2.8, walk: 0 },
   'Date': { dressy: 2.4, walk: 0 }
 };
-const STYLES = ['Relaxed', 'Elegant', 'Bold colour', 'Quiet colour'];
+const STYLES = ['Relaxed', 'Elegant', 'Classic', 'Minimal', 'Sporty', 'Streetwear', 'Romantic', 'Bold colour', 'Quiet colour'];
+// styles that are about the kind of clothes, recognised by the words in a piece's name
+const SUITS = {
+  Classic: /blazer|\bcoat|trench|(^|\s)shirt|trousers|chinos|loafer|brogue|oxford|roll-?neck|turtleneck|pumps|cardigan/i,
+  Sporty: /sneaker|trainer|running|hoodie|sweatshirt|jogger|track|legging|puffer|varsity|polo|\bshorts/i,
+  Streetwear: /hoodie|sweatshirt|jeans|denim|leather jacket|biker|bomber|varsity|cargo|puffer|sneaker|boots|graphic/i,
+  Romantic: /skirt|\bdress$|blouse|satin|silk|lace|floral|flower|ruffle|heels|slingback|pumps|ballet/i
+};
 
 const avg = list => list.reduce((a, b) => a + b, 0) / (list.length || 1);
 const lower = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
@@ -48,6 +55,8 @@ function scoreLook(look, { weather, event, style, colour, tone, likes, recent })
   if (items.some(i => i.wear === 'women') && items.some(i => i.wear === 'men')) s -= 5;
   if (likesStyle('Relaxed')) s -= avg(clothes.map(i => i.dressy)) * .8;
   if (likesStyle('Elegant')) s += avg(clothes.map(i => i.dressy)) * .9;
+  for (const [name, words] of Object.entries(SUITS)) if (likesStyle(name)) s += 3 * avg(clothes.map(i => words.test(i.name) ? 1 : 0));
+  if (likesStyle('Minimal')) s -= accents.length * .9 + clothes.filter(i => PRINT.includes(i.id) || /print|strip|floral|check|dot/i.test(i.name)).length * 1.5;
   if (colour) s += items.some(i => i.colour === colour) ? 4 : -4;
 
   // taste learned from earlier choices, and a rest for clothes worn lately
