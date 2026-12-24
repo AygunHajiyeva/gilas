@@ -449,11 +449,10 @@ function drawWardrobe() {
     ${firstPieces()}
     <div id="found"></div>
     ${samples ? `<fieldset class="swap"><legend>Sample clothes</legend>${chips('wear', Object.entries(WEARS), state.wear)}<p class="note">This changes only the samples. Clothes you added stay.</p></fieldset>` : ''}
-    ${state.user ? '' : '<div class="row foot"><p class="note">Your clothes and choices are saved in this browser. <a href="#register">Create an account</a> to see them on your phone and computer.</p><button class="link" type="button" id="wipe">Delete all my data</button></div>'}
+    ${state.user ? '' : '<div class="row foot"><p class="note">Your clothes and choices are saved in this browser. <a href="#register">Create an account</a> to see them on your phone and computer.</p></div>'}
   </div></div>`;
   $('#add').onclick = () => itemDialog();
   $$('[data-first]').forEach(b => b.onclick = () => itemDialog(null, b.dataset.first));
-  if ($('#wipe')) $('#wipe').onclick = () => wipeDialog();
   const fill = () => {
     const list = state.items.filter(matches), all = state.items.length;
     $('#many').textContent = `${list.length === all ? all : `${list.length} of ${all}`} ${all === 1 ? 'item' : 'items'}`;
@@ -693,16 +692,15 @@ function drawProfile() {
     if (!await sync()) return toast('No connection. Try again, so your last changes are not lost.');
     await signOut(); toast('Signed out. Your wardrobe is waiting for you.');
   };
-  $('#wipe').onclick = () => wipeDialog(true);
+  $('#wipe').onclick = () => wipeDialog();
   drawTasks();
 }
-function wipeDialog(account) {
-  show(`<h2>${account ? 'Delete your account?' : 'Delete everything?'}</h2><p style="margin-bottom:22px">The wardrobe, photos, profile and choices ${account ? 'of this account' : 'you saved here'} will be deleted. This can’t be undone.</p><div class="row"><button class="btn" type="button" id="yes">${account ? 'Delete the account' : 'Delete all my data'}</button><button class="btn line" type="button" data-close>Keep it</button></div>`);
+function wipeDialog() {
+  show(`<h2>Delete your account?</h2><p style="margin-bottom:22px">The wardrobe, photos, profile and choices of this account will be deleted. This can’t be undone.</p><div class="row"><button class="btn" type="button" id="yes">Delete the account</button><button class="btn line" type="button" data-close>Keep it</button></div>`);
   $('#yes').onclick = async e => {
     e.target.disabled = true; clearTimeout(syncTimer);
-    if (account) try { await syncing; await cloud.deleteAccount(); } catch { e.target.disabled = false; return toast('No connection. Your account was not deleted, try again.'); }
-    else await store('readwrite', s => s.delete('state')).catch(() => {});
-    dialog.close(); await signOut('today'); toast(account ? 'Your account is deleted' : 'Everything is deleted');
+    try { await syncing; await cloud.deleteAccount(); } catch { e.target.disabled = false; return toast('No connection. Your account was not deleted, try again.'); }
+    dialog.close(); await signOut('wardrobe'); toast('Your account is deleted');
   };
 }
 
@@ -734,7 +732,7 @@ async function signIn(user, name, old) {
   looks[0] = looks[1] = null; step = 0;
   await save(); await sync();
   await store('readwrite', s => { if (!saved) s.delete(old ? 'user:' + user.email : 'state'); return s.put(last, 'last'); }).catch(() => {});
-  if (location.hash === '#today') draw(); else location.hash = 'today';
+  if (location.hash === '#wardrobe') draw(); else location.hash = 'wardrobe';
   await loadWeather(); keep(state);
   if (state.started && location.hash === '#today' && !dialog.open) draw();
 }
@@ -766,7 +764,7 @@ function drawAuth(mode) {
     ${lost ? '' : `<div class="f"><label for="pass">Password</label><div class="pass"><input id="pass" name="password" type="password" autocomplete="${fresh || renew ? 'new-password' : 'current-password'}" maxlength="72" required${fresh || renew ? ' aria-describedby="hint"' : ''}><button type="button" id="eye" aria-pressed="false">Show</button></div>${fresh || renew ? '<span class="note" id="hint">At least 8 characters</span>' : '<a class="note" id="forgot" href="#forgot">Forgot password?</a>'}</div>`}
     <p class="wrong" role="alert"></p>
     <button class="btn">${fresh ? 'Create account' : renew ? 'Save the password' : lost ? 'Send me the link' : 'Sign in'}</button>
-    ${renew ? '' : lost ? '<a class="link" href="#login">Back to sign in</a>' : `<a class="link" href="#today">Continue without an account</a>`}${DUO}</form></div>`;
+    ${renew ? '' : lost ? '<a class="link" href="#login">Back to sign in</a>' : `<a class="link" href="#wardrobe">Continue without an account</a>`}${DUO}</form></div>`;
   const form = $('.auth form'), button = $('.auth .btn'), wrong = (text, field) => { button.disabled = false; $('.wrong').textContent = text; if (field) form.elements[field]?.focus(); };
   const emailOf = () => form.elements.email.checkValidity() && form.elements.email.value.trim().toLowerCase();
   if (!lost) $('#eye').onclick = e => { const on = $('#pass').type === 'password'; $('#pass').type = on ? 'text' : 'password'; e.target.textContent = on ? 'Hide' : 'Show'; closeEyes(); e.target.setAttribute('aria-pressed', on); };
@@ -785,7 +783,7 @@ function drawAuth(mode) {
     if ((fresh || renew) && password.length < 8) return wrong('The password needs at least 8 characters.', 'password');
     wrong(''); button.disabled = true;
     try {
-      if (renew) { await cloud.setPassword(password); recovering = false; toast('Your new password is saved'); if (location.hash === '#today') draw(); else location.hash = 'today'; return; }
+      if (renew) { await cloud.setPassword(password); recovering = false; toast('Your new password is saved'); if (location.hash === '#wardrobe') draw(); else location.hash = 'wardrobe'; return; }
       const old = await oldAccount(email, password).catch(() => null);
       if (fresh) return await signIn(await cloud.signUp(email, password, name), name, old);
       let user;
@@ -847,7 +845,7 @@ function drawHello() {
     if (a.avatar) avatarBox($('.q .av'), () => { cheer(); show(); });
     $('#back').onclick = goBack;
     if ($('#pass-q')) $('#pass-q').onclick = () => { step++; show(); };
-    if (end) $('#skip').onclick = () => { begin('today'); toast('You can finish this later in your profile.'); };
+    if (end) $('#skip').onclick = () => { begin('wardrobe'); toast('You can finish this later in your profile.'); };
     $('.q h1').focus({ preventScroll: true }); scrollTo(0, 0);
   };
   const next = value => { const end = step === ASK.length - 1; ASK[step].set(value); if (end) return; save(); step++; show(); };
@@ -865,7 +863,7 @@ function drawHello() {
 
 const PAGES = { today: () => drawDay(0), tomorrow: () => drawDay(1), trip: drawTrip, wardrobe: drawWardrobe, saved: drawSaved, profile: drawProfile };
 function draw() {
-  const at = location.hash.slice(1), page = PAGES[at] ? at : 'today';
+  const at = location.hash.slice(1), page = PAGES[at] ? at : 'wardrobe';
   const auth = !state.user && (['login', 'register', 'forgot'].includes(at) ? at : at === 'profile' ? (last ? 'login' : 'register') : '');
   document.body.classList.toggle('new', recovering || !!auth || !ready());
   $('#nav a[href="#profile"]').lastChild.textContent = state.user ? 'Profile' : 'Sign in';
@@ -916,12 +914,12 @@ function upgrade(saved) {
   } catch { state = await visitor(); }
   draw();
   await loadWeather();
-  if (state.forecast && !dialog.open && ['', '#today', '#tomorrow'].includes(location.hash) && ready()) { looks[0] = looks[1] = null; draw(); }
+  if (state.forecast && !dialog.open && ['#today', '#tomorrow'].includes(location.hash) && ready()) { looks[0] = looks[1] = null; draw(); }
   // refresh when you come back to the page, and every 15 minutes; the looks on screen stay
   const refresh = async () => {
     if (document.hidden || !ready() || Date.now() - forecastAt < 15 * 60e3) return;
     await loadWeather();
-    if (!dialog.open && ['', '#today', '#tomorrow'].includes(location.hash)) draw();
+    if (!dialog.open && ['#today', '#tomorrow'].includes(location.hash)) draw();
   };
   document.addEventListener('visibilitychange', () => { if (document.hidden) sync(); else refresh(); }); setInterval(refresh, 60e3);
 })();
