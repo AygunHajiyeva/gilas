@@ -443,7 +443,7 @@ function drawWardrobe() {
   if (!colours.includes(find.colour)) find.colour = '';
   const choose = (name, any, options) => `<select name="${name}" aria-label="${any}"><option value="">${any}</option>${options.map(([v, label]) => `<option value="${v}"${v === find[name] ? ' selected' : ''}>${label}</option>`).join('')}</select>`;
   view.innerHTML = `<div class="pale"><div class="in">
-    <div class="head"><div><h1>Wardrobe</h1><p id="many" role="status"></p></div><div class="row acts"><a class="btn line" href="#trip">${CASE}Pack for a trip</a><button class="plus" type="button" id="add" aria-label="Add clothes" title="Add clothes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+    <div class="head"><div><h1>${state.user && state.profile.name.trim() ? `${esc(state.profile.name.trim())}’s wardrobe` : 'Wardrobe'}</h1><p id="many" role="status"></p></div><div class="row acts"><a class="btn line" href="#trip">${CASE}Pack for a trip</a><button class="plus" type="button" id="add" aria-label="Add clothes" title="Add clothes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
     <form class="find" role="search"><label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input name="text" type="search" aria-label="Search your clothes" placeholder="Search your clothes" autocomplete="off" value="${esc(find.text)}"></label>
       <div>${choose('type', 'Type', types.map(t => [t, TYPES[t]]))}${choose('colour', 'Colour', colours.map(c => [c, capital(c)]))}${choose('warm', 'Warmth', Object.entries(WARM))}${choose('dressy', 'Style', Object.entries(DRESSY))}</div></form>
     ${firstPieces()}

@@ -31,7 +31,7 @@ nav svg{width:18px;height:18px;margin-right:8px;flex:none;fill:none;stroke:curre
 
 /* Today and Tomorrow */
 .day{padding-block:26px 56px}
-.day h1{color:var(--cherry)}
+.day h1{color:var(--cherry)}.head h1{overflow-wrap:anywhere}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
 .head p{font-size:15px;margin-top:4px;color:#6b3f4a}
 .weather{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 20px 6px 16px;border:0;border-radius:99px;background:var(--card);color:var(--ink);text-align:left;line-height:1.25}
