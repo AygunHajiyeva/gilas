@@ -439,18 +439,17 @@ const firstPieces = () => {
       : `<button class="slot open" type="button" data-first="${type}"><img src="${img}" alt=""><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>${label}</b></button>`; }).join('')}</div></section>`;
 };
 function drawWardrobe() {
-  // only what is in the wardrobe; an empty one shows every choice
+  // types: only what is in the wardrobe; an empty one shows every type. The colour, warmth and style lists are always whole.
   const inUse = (all, key) => { const used = Object.keys(all).filter(k => state.items.some(i => i[key] === k)); return used.length ? used : Object.keys(all); };
-  const types = inUse(TYPES, 'type'), colours = inUse(COLOURS, 'colour');
+  const types = inUse(TYPES, 'type');
   if (!types.includes(find.type)) find.type = '';
   const samples = state.items.some(isSample);
-  if (!colours.includes(find.colour)) find.colour = '';
   const choose = (name, any, options) => `<select name="${name}" aria-label="${any}"><option value="">${any}</option>${options.map(([v, label]) => `<option value="${v}"${v === find[name] ? ' selected' : ''}>${label}</option>`).join('')}</select>`;
   const kindButton = (type, label, list) => `<button type="button" data-kind="${type}" aria-pressed="${type === find.type}">${type ? `<img src="${esc(list[0].img)}" alt="">` : ''}<span>${label}</span><small>${list.length}</small></button>`;
   view.innerHTML = `<div class="pale ward"><div class="in">
     <div class="head"><div><h1>${state.user && state.profile.name.trim() ? `${esc(state.profile.name.trim())}’s wardrobe` : 'Wardrobe'}</h1><p id="many" role="status"></p></div><div class="row acts"><a class="btn line" href="#trip">${CASE}Pack for a trip</a><button class="plus" type="button" id="add" aria-label="Add clothes" title="Add clothes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
     <form class="find" role="search"><label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input name="text" type="search" aria-label="Search your clothes" placeholder="Search your clothes" autocomplete="off" value="${esc(find.text)}"></label>
-      <div>${choose('colour', 'Colour', colours.map(c => [c, capital(c)]))}${choose('warm', 'Warmth', Object.entries(WARM))}${choose('dressy', 'Style', Object.entries(DRESSY))}</div></form>
+      <div>${choose('colour', 'Colour', Object.keys(COLOURS).map(c => [c, capital(c)]))}${choose('warm', 'Warmth', Object.entries(WARM))}${choose('dressy', 'Style', Object.entries(DRESSY))}</div></form>
     ${firstPieces()}
     ${state.items.length ? `<div class="shop"><div class="kinds" role="group" aria-label="Type">${kindButton('', 'All clothes', state.items)}${types.map(t => kindButton(t, TYPES[t], state.items.filter(i => i.type === t))).join('')}</div><div id="found"></div></div>` : '<div id="found"></div>'}
     ${samples ? `<fieldset class="swap"><legend>Sample clothes</legend>${chips('wear', Object.entries(WEARS), state.wear)}<p class="note">This changes only the samples. Clothes you added stay.</p></fieldset>` : ''}
