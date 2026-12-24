@@ -231,7 +231,7 @@ body.new:has(.auth){background:#fff3f4}body:has(.auth) .top{background:none;colo
 body{font-size:16px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}body.new{padding-bottom:0}
 .top .in{min-height:60px}.logo{font-size:23px}
 nav{position:fixed;z-index:4;left:0;right:0;bottom:0;justify-content:space-around;gap:0;padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:#fff;color:var(--ink);box-shadow:0 -1px 0 #f3c3cb}
-nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:4px 2px;font-size:13px}nav svg{width:24px;height:24px;margin:0}@media(max-width:430px){.acts{gap:8px}.acts .btn{flex:none;width:48px;min-height:48px;border-radius:50%;padding:0;justify-content:center;font-size:0}.acts .btn svg{margin:0}}
+nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:4px 2px;font-size:13px}nav svg{width:24px;height:24px;margin:0}@media(max-width:430px){.acts{flex:none;gap:8px}.acts .btn{flex:none;width:48px;min-height:48px;border-radius:50%;padding:0;justify-content:center;font-size:0}.acts .btn svg{margin:0}}
 nav a[aria-current]{background:var(--blush)}
 .looks,.worn,.two,.hello,.shot,.cards{grid-template-columns:minmax(0,1fr)}.shot .fields{grid-template-columns:minmax(0,1fr)}.fields{gap:14px}
 .box{padding:22px 18px}.who{gap:16px}.me{width:92px;height:92px;font-size:40px;border-radius:26px 26px 26px 6px}
