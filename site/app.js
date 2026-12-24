@@ -154,11 +154,11 @@ function planDay(trip, at, not) {
   const look = tripLook(state.items, askTrip(trip.days[at]), others, not);
   Object.assign(trip.days[at], { ids: look ? idsOf(look) : [], name: look?.name || '' });
 }
-// what you need besides clothes, from the length of the trip and its weather
+// everyday clothes that are not in the wardrobe, from the length of the trip and its weather; clothes only, no passport or charger
 const extrasOf = days => {
   const has = sky => days.some(d => d.weather.sky === sky), temps = days.map(d => d.weather.temp);
-  return ['Passport and tickets', 'Phone charger', 'Toothbrush and skincare', `Underwear and socks for ${days.length} ${days.length > 1 ? 'days' : 'day'}`, 'Pyjamas',
-    has('rain') && 'Umbrella', has('snow') && 'Warm gloves', Math.max(...temps) > 22 && 'Sunscreen', Math.max(...temps) > 25 && 'Swimwear'].filter(Boolean);
+  return [`Underwear and socks for ${days.length} ${days.length > 1 ? 'days' : 'day'}`, 'Pyjamas',
+    has('rain') && 'Raincoat', (has('snow') || Math.min(...temps) < 6) && 'Warm hat and gloves', Math.max(...temps) > 22 && 'Sun hat', Math.max(...temps) > 25 && 'Swimwear'].filter(Boolean);
 };
 
 function drawTrip() {
