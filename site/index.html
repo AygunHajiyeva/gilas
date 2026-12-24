@@ -48,14 +48,14 @@ h1{font-size:clamp(30px,7.1vw,104px);white-space:nowrap;text-align:center;letter
 .say p{font-size:clamp(18px,1.55vw,22px);max-width:25ch;margin-bottom:26px}
 .bits{position:relative;align-self:stretch;min-height:430px}
 .bits>*{position:absolute;rotate:var(--r);animation:drift 7s ease-in-out infinite alternate}
-.bits .bag{width:62%;right:2%;top:3%;--r:4deg}
+.bits .bag{width:92%;height:auto;right:-4%;top:20%;--r:4deg}
 .note{z-index:2;right:12%;bottom:19%;margin:0;padding:15px 26px 17px;border-radius:40px;background:#f59bab;color:var(--deep);font:700 clamp(15px,1.45vw,21px)/1.2 Unbounded,sans-serif;letter-spacing:-.045em;text-align:center;--r:-4deg;animation-duration:7.5s;animation-delay:-1.5s}
 .note::after{content:"";position:absolute;left:34px;top:calc(100% - 9px);width:30px;height:26px;background:#f59bab;clip-path:polygon(0 0,100% 0,8% 100%)}
 .rating{z-index:2;left:-21%;top:13%;margin:0;padding:13px 18px 14px;border-radius:22px;background:var(--deep);color:var(--blush);font-weight:600;font-size:clamp(14px,1.2vw,17px);line-height:1.3;--r:5deg;animation-duration:8.5s;animation-delay:-5s}
 .rating svg{display:block;width:clamp(104px,9.2vw,132px);height:auto;margin-top:6px;fill:#ffc53d}
 @keyframes drift{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
 
-.how{background:var(--blush);padding-block:clamp(40px,3.2vw,48px) clamp(44px,3.6vw,54px)}
+.how{background:var(--blush);padding-block:clamp(36px,2.8vw,42px) clamp(40px,3.2vw,48px)}
 .how h2{color:var(--cherry);text-align:center;font-size:clamp(28px,3.3vw,50px)}.how .stems,.how .bunch{max-width:840px;margin-inline:auto}
 .stems{display:block;overflow:visible;width:100%;height:auto;margin-top:14px;fill:none;stroke:var(--stem);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.stems .leaf{fill:var(--stem);stroke:none}.stems .vein{stroke:#a9c795;stroke-width:3}
 .bunch{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
@@ -64,8 +64,8 @@ h1{font-size:clamp(30px,7.1vw,104px);white-space:nowrap;text-align:center;letter
 .ball{position:relative;z-index:1;width:100%;max-width:226px;aspect-ratio:1;margin:0 auto 16px;border-radius:50%;background:var(--cherry);overflow:hidden}
 .ball>img{position:absolute}
 .ball .eve{width:94%;left:3%;bottom:-3%}
-.bunch h3{font-size:21px;color:var(--cherry)}
-.bunch p{margin:8px auto 0;max-width:30ch;font-size:16px;line-height:1.45;text-wrap:balance}
+.bunch h3{margin-inline:-20px;font-size:23px;color:var(--cherry)}
+.bunch p{margin:8px auto 0;max-width:30ch;font-size:18px;line-height:1.45;text-wrap:balance}
 
 .try{background:var(--deep);color:var(--blush);overflow:hidden}
 .try .in{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,520px) minmax(230px,1fr);gap:clamp(18px,3vw,48px);align-items:center;min-height:720px}
@@ -124,13 +124,13 @@ h1{font-size:11.6vw;white-space:normal;text-align:left;margin-top:14px}
 </head>
 <body>
 <div class="hero"><div class="in">
-<header class="top"><a class="logo" href="#main"><svg aria-hidden="true" viewBox="3 1 42 45"><path d="M24 17v-2.5c0-2.5 4-3 4-6.5a4 4 0 1 0-8 0M24 17C19 19 13 24 12 31M24 17c5 2 11 7 12 14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="37" r="8" fill="currentColor"/><circle cx="36" cy="37" r="8" fill="currentColor"/></svg>Gilas</a><nav aria-label="Main menu"><a href="#how">How it works</a><a href="#try">Try it</a><a href="#questions">Questions</a></nav><a class="btn s" href="app.html">Open the web app<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></header>
+<header class="top"><a class="logo" href="#main"><svg aria-hidden="true" viewBox="3 1 42 45"><path d="M24 17v-2.5c0-2.5 4-3 4-6.5a4 4 0 1 0-8 0M24 17C19 19 13 24 12 31M24 17c5 2 11 7 12 14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="37" r="8" fill="currentColor"/><circle cx="36" cy="37" r="8" fill="currentColor"/></svg>Gilas</a><nav aria-label="Main menu"><a href="#how">How it works</a><a href="#occasions">Occasions</a><a href="#questions">Questions</a></nav><a class="btn s" href="app.html">Open the web app<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></header>
 <main id="main">
 <h1>Cherry-picked outfits</h1>
 <div class="cast">
 <div class="say"><p>Your personal styling companion, helping you find the right outfit for every mood, moment and occasion.</p><div class="get"><span class="shop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Coming soon</small>App Store</span></span><span class="shop"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#00c3ff" d="M3.2 1.6C2.8 1.900 2.600 2.400 2.600 3v18c0 .6.2 1.100.6 1.400L13 12z"/><path fill="#00e27a" d="M16.500 8.500 5 1.900c-.7-.4-1.300-.5-1.800-.3L13 12z"/><path fill="#ff3a4a" d="M16.500 15.500 5 22.100c-.7.4-1.300.5-1.800.3L13 12z"/><path fill="#ffce00" d="M16.500 8.500 13 12l3.500 3.500 4-2.300c1-.6 1-1.800 0-2.400z"/></svg><span><small>Coming soon</small>Google Play</span></span><a class="btn" href="app.html">Open the web app<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></div>
 <div class="duo"><img src="images/woman-coat.webp" width="576" height="1015" alt="Brunette woman in white sunglasses, a camel trench coat and a cream shirt, holding a chain bag" class="her"><img src="images/man-jacket.webp" width="839" height="1094" alt="Man in a brown jacket, navy knit and light jeans" class="him"></div>
-<div class="bits"><img src="images/mini-bag.webp" width="485" height="784" alt="Pink mini bag with a gold chain" class="bag"><p class="rating">My look today<svg viewBox="0 0 124 24" role="img" aria-label="Five stars"><g transform="translate(0 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g><g transform="translate(25 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g><g transform="translate(50 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g><g transform="translate(75 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g><g transform="translate(100 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g></svg></p><p class="note">Styles that<br>feel like you</p></div>
+<div class="bits"><img src="images/chanel-bag.webp" width="760" height="623" alt="Beige quilted Chanel flap bag" class="bag"><p class="rating">My look today<svg viewBox="0 0 124 24" role="img" aria-label="Five stars"><g transform="translate(0 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g><g transform="translate(25 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g><g transform="translate(50 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g><g transform="translate(75 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g><g transform="translate(100 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g></svg></p><p class="note">Driver, take me<br>to Chanel</p></div>
 </div>
 </main>
 </div></div>
@@ -144,7 +144,7 @@ h1{font-size:11.6vw;white-space:normal;text-align:left;margin-top:14px}
 <section><div class="ball"><img src="images/evening.webp" alt="Brunette woman in a glossy cherry coat" class="eve"></div><h3>Plan the night before</h3><p>Preview tomorrow’s outfits tonight and wake up knowing what to wear.</p></section>
 </div></div></div>
 
-<div class="try" id="try"><div class="in">
+<div class="try" id="occasions"><div class="in">
 <div><h2>Where are you going?</h2><div class="opts" role="group" aria-label="Event" id="opts"></div></div>
 <div class="stage"><img id="look" src="images/cafe.webp" alt=""></div>
 <div class="res" aria-live="polite"><h3 id="rn"></h3><p id="rw"></p></div>
@@ -163,7 +163,7 @@ h1{font-size:11.6vw;white-space:normal;text-align:left;margin-top:14px}
 <footer><div class="in">
 <div class="map">
 <div><a class="logo" href="#main">Gilas</a><p>Your personal styling companion for every mood, moment and occasion.</p></div>
-<nav aria-label="Explore"><h3>Explore</h3><a href="#how">How it works</a><a href="#try">Try it</a><a href="#questions">Questions</a></nav>
+<nav aria-label="Explore"><h3>Explore</h3><a href="#how">How it works</a><a href="#occasions">Occasions</a><a href="#questions">Questions</a></nav>
 <nav aria-label="Web app"><h3>Web app</h3><a href="app.html#today">Today</a><a href="app.html#tomorrow">Tomorrow</a><a href="app.html#wardrobe">Wardrobe</a><a href="app.html#profile">Profile</a></nav>
 <nav aria-label="Help"><h3>Help</h3><a href="#everyone">Who Gilas is for</a><a href="#your-photo">Do I need a photo?</a><a href="#your-data">Deleting your data</a></nav>
 </div>
