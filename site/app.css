@@ -154,6 +154,7 @@ dialog .btn:hover,dialog .btn:active,dialog .btn.btn.line:hover,dialog .btn.btn.
 dialog .end{justify-content:flex-end}dialog .first-left{margin-right:auto}
 dialog form .btn:not(.line){background:var(--stem);color:#fff;box-shadow:none}dialog form .btn:not(.line):hover,dialog form .btn:not(.line):active{background:#2f5220}
 dialog .btn svg{width:18px;height:18px;margin-right:7px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog form .wrong{color:var(--cherry);font-weight:600}dialog form .wrong:empty{display:none}dialog .f .note{display:block;margin-top:4px}
 dialog #del{padding:0 12px 0 8px;margin-left:-8px;color:var(--cherry);background:none;box-shadow:none}dialog #del:hover,dialog #del:active{background:var(--blush);color:var(--cherry)}
 dialog form{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .shot{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center}

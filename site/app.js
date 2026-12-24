@@ -653,7 +653,7 @@ function drawProfile() {
   view.innerHTML = `<div class="pale"><div class="in">
     <div class="who">${p.photo ? `<img class="me" src="${esc(p.photo)}" alt="You">` : `<span class="me" aria-hidden="true">${esc((p.name.trim()[0] || 'G').toUpperCase())}</span>`}
       <div><h1>${esc(p.name.trim() || 'My profile')}</h1><p>${esc(state.user.email)}</p>
-      <div class="row">${p.photo ? '<button class="link" type="button" id="nophoto">Remove photo</button>' : '<label class="link pick">Add a photo<input type="file" id="photo" accept="image/*"></label>'}<button class="link" type="button" id="logout">Sign out</button></div></div></div>
+      <div class="row">${p.photo ? '<button class="link" type="button" id="nophoto">Remove photo</button>' : '<label class="link pick">Add a photo<input type="file" id="photo" accept="image/*"></label>'}<button class="link" type="button" id="newpass">Change password</button><button class="link" type="button" id="logout">Sign out</button></div></div></div>
     <div id="tasks"></div>
     <section class="box mine"><div><h2>My avatar</h2><p>${p.avatar ? 'Press “On me” on any look to see it on you.' : 'Add your photo and see your looks on you.'}</p>${p.avatar ? '<button class="link" type="button" id="noavatar">Remove my avatar</button>' : ''}</div><div class="av"></div></section>
     <form class="cards" id="me">
@@ -696,8 +696,40 @@ function drawProfile() {
     if (!await sync()) return toast('No connection. Try again, so your last changes are not lost.');
     await signOut(); toast('Signed out. Your wardrobe is waiting for you.');
   };
+  $('#newpass').onclick = () => passwordDialog();
   $('#wipe').onclick = () => wipeDialog();
   drawTasks();
+}
+// asks for the current password first, so nobody else can change it on an open computer
+function passwordDialog() {
+  const field = (id, label, kind, note = '') => `<div class="f"><label for="${id}">${label}</label><div class="pass"><input id="${id}" type="password" autocomplete="${kind}" maxlength="72"><button type="button" aria-pressed="false" aria-label="Show the ${label.toLowerCase()}">Show</button></div>${note}</div>`;
+  show(`<h2>Change password</h2><form novalidate>${field('pass-old', 'Current password', 'current-password')}${field('pass-new', 'New password', 'new-password', '<span class="note">At least 8 characters</span>')}
+    <p class="wrong" role="alert"></p>
+    <div class="row end"><button class="btn line" type="button" data-close>Cancel</button><button class="btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Save</button></div></form>`);
+  const form = $('form', dialog), was = $('#pass-old'), next = $('#pass-new'), button = $('.btn:not(.line)', form);
+  const wrong = (text, el) => { $('.wrong', form).textContent = text; el?.focus(); };
+  $$('.pass button', form).forEach(b => b.onclick = () => {
+    const input = b.previousElementSibling, on = input.type === 'password';
+    input.type = on ? 'text' : 'password'; b.textContent = on ? 'Hide' : 'Show'; b.setAttribute('aria-pressed', on);
+  });
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (button.disabled) return;
+    if (!was.value) return wrong('Write your current password.', was);
+    if (next.value.length < 8) return wrong('The new password needs at least 8 characters.', next);
+    if (next.value === was.value) return wrong('This is your old password. Choose a new one.', next);
+    wrong(''); button.disabled = true;
+    try {
+      await cloud.logIn(state.user.email, was.value);
+      await cloud.setPassword(next.value);
+      if (form.isConnected) dialog.close();
+      toast('Your new password is saved');
+    } catch (x) {
+      button.disabled = false;
+      if (x.code === 'invalid_credentials') wrong('The current password is not right. Try again.', was);
+      else wrong(problem(x)[0], next);
+    }
+  };
 }
 function wipeDialog() {
   show(`<h2>Delete your account?</h2><p style="margin-bottom:22px">The wardrobe, photos, profile and choices of this account will be deleted. This can’t be undone.</p><div class="row"><button class="btn" type="button" id="yes">Delete the account</button><button class="btn line" type="button" data-close>Keep it</button></div>`);
