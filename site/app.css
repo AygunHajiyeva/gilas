@@ -262,7 +262,10 @@ nav a[aria-current]{background:var(--blush)}
 .kinds button{flex:none;gap:8px;min-height:46px;border-radius:99px;background:#fdeef0}.kinds img{width:28px;height:28px}.kinds small{margin:0}
 .hello{min-height:calc(100vh - 60px);gap:10px;align-items:start}.auth h1{font-size:24px}.auth form{padding:24px 18px;margin-block:12px 20px}.auth .quiz{padding:22px 18px 12px}.answers.many{grid-template-columns:1fr 1fr}.answers.many button:nth-last-child(2):nth-child(odd){grid-column:1/-1}.todo{grid-template-columns:minmax(0,1fr)}
 dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:30px 30px 0 0;padding:24px 18px}
-#toast{bottom:calc(88px + env(safe-area-inset-bottom));width:max-content}}
+#toast{bottom:calc(88px + env(safe-area-inset-bottom));width:max-content}
+/* Netlify's badge sits in the bottom corner: while it is there, the menu makes room so Profile can be tapped */
+:root:has(#nl-badge-frame) nav{padding-bottom:calc(64px + env(safe-area-inset-bottom))}:root:has(#nl-badge-frame) body{padding-bottom:calc(131px + env(safe-area-inset-bottom))}:root:has(#nl-badge-frame) body.new{padding-bottom:64px}
+:root:has(#nl-badge-frame) #toast{bottom:calc(145px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 @media(max-width:900px){.mine{grid-template-columns:minmax(0,1fr)}.q .figure img{height:220px}}
