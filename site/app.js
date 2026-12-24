@@ -47,7 +47,10 @@ const sync = () => syncing = syncing.then(async () => {
 });
 
 let toastTimer;
-const toast = text => { const t = $('#toast'); t.textContent = text; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 3800); };
+const toast = (text, undo) => {
+  const t = $('#toast'); t.textContent = text; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), undo ? 7000 : 3800);
+  if (undo) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Undo'; b.onclick = () => { t.classList.remove('on'); undo(); }; t.append(b); }
+};
 
 // ---------- days and weather ----------
 const dateOf = offset => { const d = new Date(); d.setDate(d.getDate() + offset); return d; };
@@ -442,12 +445,13 @@ function drawWardrobe() {
   const samples = state.items.some(isSample);
   if (!colours.includes(find.colour)) find.colour = '';
   const choose = (name, any, options) => `<select name="${name}" aria-label="${any}"><option value="">${any}</option>${options.map(([v, label]) => `<option value="${v}"${v === find[name] ? ' selected' : ''}>${label}</option>`).join('')}</select>`;
-  view.innerHTML = `<div class="pale"><div class="in">
+  const kindButton = (type, label, list) => `<button type="button" data-kind="${type}" aria-pressed="${type === find.type}">${type ? `<img src="${esc(list[0].img)}" alt="">` : ''}<span>${label}</span><small>${list.length}</small></button>`;
+  view.innerHTML = `<div class="pale ward"><div class="in">
     <div class="head"><div><h1>${state.user && state.profile.name.trim() ? `${esc(state.profile.name.trim())}’s wardrobe` : 'Wardrobe'}</h1><p id="many" role="status"></p></div><div class="row acts"><a class="btn line" href="#trip">${CASE}Pack for a trip</a><button class="plus" type="button" id="add" aria-label="Add clothes" title="Add clothes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
     <form class="find" role="search"><label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input name="text" type="search" aria-label="Search your clothes" placeholder="Search your clothes" autocomplete="off" value="${esc(find.text)}"></label>
-      <div>${choose('type', 'Type', types.map(t => [t, TYPES[t]]))}${choose('colour', 'Colour', colours.map(c => [c, capital(c)]))}${choose('warm', 'Warmth', Object.entries(WARM))}${choose('dressy', 'Style', Object.entries(DRESSY))}</div></form>
+      <div>${choose('colour', 'Colour', colours.map(c => [c, capital(c)]))}${choose('warm', 'Warmth', Object.entries(WARM))}${choose('dressy', 'Style', Object.entries(DRESSY))}</div></form>
     ${firstPieces()}
-    <div id="found"></div>
+    ${state.items.length ? `<div class="shop"><div class="kinds" role="group" aria-label="Type">${kindButton('', 'All clothes', state.items)}${types.map(t => kindButton(t, TYPES[t], state.items.filter(i => i.type === t))).join('')}</div><div id="found"></div></div>` : '<div id="found"></div>'}
     ${samples ? `<fieldset class="swap"><legend>Sample clothes</legend>${chips('wear', Object.entries(WEARS), state.wear)}<p class="note">This changes only the samples. Clothes you added stay.</p></fieldset>` : ''}
     ${state.user ? '' : '<div class="row foot"><p class="note">Your clothes and choices are saved in this browser. <a href="#register">Create an account</a> to see them on your phone and computer.</p></div>'}
   </div></div>`;
@@ -457,12 +461,19 @@ function drawWardrobe() {
     const list = state.items.filter(matches), all = state.items.length;
     $('#many').textContent = `${list.length === all ? all : `${list.length} of ${all}`} ${all === 1 ? 'item' : 'items'}`;
     $$('.find select').forEach(s => s.classList.toggle('on', !!s.value));
-    $('#found').innerHTML = !all ? '' : list.length ? `<div class="grid">${list.map(i => `<button class="item" type="button" data-id="${esc(i.id)}"><img src="${esc(i.img)}" alt="" loading="lazy">${esc(i.name)}<small>${capital(i.colour)}</small></button>`).join('')}</div>`
+    $('#found').innerHTML = !all ? '' : list.length ? `<div class="grid">${list.map(i => `<div class="piece"><button class="item" type="button" data-id="${esc(i.id)}"><img src="${esc(i.img)}" alt="" loading="lazy">${esc(i.name)}<small>${capital(i.colour)}</small></button><button class="bin" type="button" data-bin="${esc(i.id)}" aria-label="Remove ${esc(i.name)}" title="Remove"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.8 12.500h9.400L17.500 7M10 11v5M14 11v5"/></svg></button></div>`).join('')}</div>`
       : '<div class="empty go"><h2>Nothing matches</h2><p>Try another word or fewer filters.</p><button class="btn" type="button" id="reset">Show all clothes</button></div>';
     $$('.item').forEach(b => b.onclick = () => itemDialog(state.items.find(i => i.id === b.dataset.id)));
+    $$('[data-bin]').forEach(b => b.onclick = () => {
+      const at = state.items.findIndex(i => i.id === b.dataset.bin), gone = state.items[at], owner = state;
+      state.items = state.items.filter(i => i !== gone); changed(); drawWardrobe();
+      toast(`${gone.name} removed`, () => { if (state !== owner) return; state.items.splice(at, 0, gone); changed(); draw(); });
+    });
+    $$('[data-kind]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === find.type));
     if ($('#reset')) $('#reset').onclick = () => { find = anything(); drawWardrobe(); $('.find input').focus(); };
   };
   fill();
+  $$('[data-kind]').forEach(b => b.onclick = () => { find.type = b.dataset.kind; fill(); });
   $('.find').onsubmit = e => e.preventDefault();
   $('.find').oninput = e => { find[e.target.name] = e.target.value.trim(); fill(); };
   $$('.swap input').forEach(r => r.onchange = () => { setSamples(r.value); drawWardrobe(); $('.swap input:checked').focus(); });
@@ -470,13 +481,11 @@ function drawWardrobe() {
 const changed = () => { looks[0] = looks[1] = null; save(); };
 
 function itemDialog(item, type = 'top') {
-  let photo = null, cutout = true, mask = null;
+  let photo = null, mask = null;
   show(`<h2>${item ? 'Edit item' : 'Add clothes'}</h2><form>
     ${item ? `<div class="shot"><div class="pic"><img src="${esc(item.img)}" alt=""></div><div>${fieldName(item)}</div></div>`
     : `<label class="drop" id="drop"><input type="file" id="file" accept="image/*"><b>Choose a photo</b><span class="note">One piece per photo. Gilas removes the background and fills in the rest.</span></label>
-       <div class="shot" id="shot" hidden><div class="pic"><canvas id="cut"></canvas></div><div class="fields" style="grid-template-columns:1fr">${fieldName({ name: '' })}
-         ${chips('bg', [['1', 'Remove the background']], '1', 'checkbox')}
-         <label class="f">How much to remove<input type="range" id="tol" min="8" max="110" value="42"></label><p class="note" id="msg"></p></div></div>`}
+       <div class="shot" id="shot" hidden><div class="pic"><canvas id="cut"></canvas></div><div class="fields" style="grid-template-columns:1fr">${fieldName({ name: '' })}<p class="note" id="msg"></p></div></div>`}
     <fieldset><legend>Type</legend>${chips('type', Object.entries(TYPE_ONE), item?.type || type)}</fieldset>
     <fieldset><legend>Colour</legend>${colourChips(item?.colour || 'white')}</fieldset>
     <div class="fields"><fieldset><legend>How warm</legend>${chips('warm', Object.entries(WARM), String(item?.warm || 2))}</fieldset>
@@ -496,8 +505,8 @@ function itemDialog(item, type = 'top') {
       if (e.target.name === 'type') kind = '';
       if (['type', 'colour'].includes(e.target.name) && photo) nameIt();
     });
-    const redo = () => {
-      const r = makeSticker(photo, cutout, +$('#tol').value, mask), c = $('#cut');
+    const redo = cutout => {
+      const r = makeSticker(photo, cutout, mask), c = $('#cut');
       c.width = r.canvas.width; c.height = r.canvas.height; c.getContext('2d').drawImage(r.canvas, 0, 0);
       $('#msg').textContent = r.failed ? 'The background couldn’t be separated, so the whole photo is kept. Try a plainer background.' : '';
       return r;
@@ -507,12 +516,12 @@ function itemDialog(item, type = 'top') {
       try { photo = await createImageBitmap(file); } catch { toast('That file couldn’t be opened. Try a JPG or PNG photo.'); return; }
       const shown = photo;
       $('#drop').hidden = true; $('#drop').style.display = 'none'; $('#shot').hidden = false;
-      cutout = false; redo(); $('#msg').textContent = 'Removing the background…';
+      redo(false); $('#msg').textContent = 'Removing the background…';
       await new Promise(done => setTimeout(done, 60));   // lets the photo appear before the work starts
       const found = await cutter.mask(shown).catch(() => null);
       if (!form.isConnected || photo !== shown) return;   // closed meanwhile
-      mask = found; cutout = $('[name=bg]', dialog).checked;
-      const r = redo();
+      mask = found;
+      const r = redo(true);
       fillIn('colour', r.colour);
       if (!r.failed) {
         $('#msg').textContent = 'Looking at your clothes…';
@@ -532,8 +541,6 @@ function itemDialog(item, type = 'top') {
     drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
     drop.ondragleave = () => drop.classList.remove('over');
     drop.ondrop = e => { e.preventDefault(); take(e.dataTransfer.files[0]); };
-    $('[name=bg]', dialog).onchange = e => { cutout = e.target.checked; $('#tol').disabled = !cutout; redo(); };
-    $('#tol').onchange = redo;
   }
   if ($('#del')) $('#del').onclick = e => {
     if (e.target.dataset.sure) { state.items = state.items.filter(i => i !== item); changed(); dialog.close(); draw(); toast(`${item.name} deleted`); }
@@ -563,7 +570,8 @@ function colourName(r, g, b) {
   return h < 300 ? 'purple' : 'pink';
 }
 
-function makeSticker(photo, cutout, tol, mask) {
+const LEVEL = 42;   // where the line between clothes and background lies
+function makeSticker(photo, cutout, mask) {
   const k = Math.min(1, 420 / Math.max(photo.width, photo.height)), W = Math.round(photo.width * k), H = Math.round(photo.height * k);
   const c = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = c.getContext('2d', { willReadFrequently: true });
   g.drawImage(photo, 0, 0, W, H);
@@ -572,8 +580,7 @@ function makeSticker(photo, cutout, tol, mask) {
   if (cutout && mask) {
     const m = Object.assign(document.createElement('canvas'), { width: W, height: H }).getContext('2d'); m.imageSmoothingQuality = 'high'; m.drawImage(mask, 0, 0, W, H);
     const a = m.getImageData(0, 0, W, H).data, part = new Int32Array(W * H), sizes = [0];
-    // the slider moves the line between clothes and background
-    for (let p = 0; p < W * H; p++) { d[p * 4 + 3] = Math.min(d[p * 4 + 3], Math.max(0, Math.min(255, (a[p * 4 + 3] - tol * 2.2) * 3 + 128))); clear[p] = d[p * 4 + 3] < 24 ? 1 : 0; }
+    for (let p = 0; p < W * H; p++) { d[p * 4 + 3] = Math.min(d[p * 4 + 3], Math.max(0, Math.min(255, (a[p * 4 + 3] - LEVEL * 2.2) * 3 + 128))); clear[p] = d[p * 4 + 3] < 24 ? 1 : 0; }
     // small loose bits, such as a hook on the wall, go away with the background
     for (let s = 0; s < W * H; s++) if (!clear[s] && !part[s]) {
       const id = sizes.length, queue = [s]; part[s] = id; sizes.push(0);
@@ -582,11 +589,14 @@ function makeSticker(photo, cutout, tol, mask) {
     const biggest = Math.max(...sizes);
     for (let p = 0; p < W * H; p++) if (!clear[p] && sizes[part[p]] < biggest * .12) clear[p] = 1;
     if (biggest < W * H * .02) { failed = true; clear.fill(0); for (let p = 0; p < W * H; p++) d[p * 4 + 3] = 255; }
-  } else if (cutout) {
+  }
+  // without the model, or when it found almost nothing: clear the photo's edge colour from the edges inwards
+  if (cutout && (!mask || failed)) {
+    failed = false;
     const queue = [], push = (p, r, gr, b) => {
       if (clear[p]) return;
       const i = p * 4;
-      if (d[i + 3] < 20 || Math.hypot(d[i] - r, d[i + 1] - gr, d[i + 2] - b) < tol) { clear[p] = 1; queue.push(p); }
+      if (d[i + 3] < 20 || Math.hypot(d[i] - r, d[i + 1] - gr, d[i + 2] - b) < LEVEL) { clear[p] = 1; queue.push(p); }
     };
     // background colour: the middle value of the photo's border
     const edge = []; for (let x = 0; x < W; x++) edge.push(x, (H - 1) * W + x); for (let y = 0; y < H; y++) edge.push(y * W, y * W + W - 1);
