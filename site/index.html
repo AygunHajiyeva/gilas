@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gilas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 17v-2.5c0-2.5 4-3 4-6.5a4 4 0 1 0-8 0M24 17C19 19 13 24 12 31M24 17c5 2 11 7 12 14' fill='none' stroke='%233f6b2c' stroke-width='4' stroke-linecap='round'/%3E%3Cg fill='%23980528'%3E%3Ccircle cx='12' cy='37' r='9'/%3E%3Ccircle cx='36' cy='37' r='9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--cherry:#980528;--deep:#4d0014;--blush:#ffe1e5;--stem:#3f6b2c;--ink:#2b0710}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cherry);color:var(--ink);font:18px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{margin:0;font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:-.045em;line-height:1.08}
+h2{font-size:clamp(30px,4.2vw,60px);text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{display:block;height:auto}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.light :focus-visible{outline-color:var(--cherry)}
+.in{max-width:1360px;margin:0 auto;padding-inline:clamp(18px,3vw,44px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 26px;border:0;border-radius:16px 16px 16px 4px;background:#fff;color:var(--cherry);font:700 18px Onest,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:0 7px 0 var(--deep);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(3px);box-shadow:0 4px 0 var(--deep)}
+.btn.s{min-height:46px;padding:0 18px;font-size:16px;border-radius:13px 13px 13px 4px;white-space:nowrap;box-shadow:0 5px 0 var(--deep)}
+.btn.s:hover{box-shadow:0 2px 0 var(--deep)}
+
+.btn svg{margin-left:10px}
+.get{display:flex;flex-wrap:wrap;gap:10px}
+.get .btn{order:-1;flex:1 1 100%;min-height:76px;padding-inline:12px;font-size:clamp(17px,1.65vw,24px);margin-bottom:12px}
+.get .btn svg{width:1.2em;height:1.2em}
+.shop{display:inline-flex;align-items:center;gap:8px;min-height:58px;padding:0 13px 0 12px;border-radius:16px 16px 16px 4px;background:#000;color:#fff;font-weight:600;font-size:17px;line-height:1.15;white-space:nowrap}
+.shop svg{width:22px;height:22px;flex:none}
+.shop small{display:block;font-weight:400;font-size:12px}
+
+.hero{color:var(--blush);overflow:hidden}
+.top{display:flex;align-items:center;gap:34px;min-height:84px}
+.logo{font-size:30px;letter-spacing:-.06em;text-decoration:none;white-space:nowrap;margin-right:auto;display:flex;align-items:center;gap:6px}
+.logo svg{width:1.25em;height:1.25em}
+.top nav{display:flex;gap:30px}
+.top nav a{display:flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+h1{font-size:clamp(30px,7.1vw,104px);white-space:nowrap;text-align:center;letter-spacing:-.06em}
+.cast{display:grid;grid-template-columns:1fr minmax(0,1.9fr) 1fr;gap:clamp(12px,2vw,32px);align-items:end;margin-top:-.4vw}
+.duo{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center}
+.duo .her{position:relative;z-index:1;width:50%;max-width:355px;flex:none}
+.duo .him{width:69%;max-width:490px;margin-left:-19%;flex:none}
+.say{align-self:center;padding-block:18px 40px}
+.say p{font-size:clamp(18px,1.55vw,22px);max-width:25ch;margin-bottom:26px}
+.bits{position:relative;align-self:stretch;min-height:430px}
+.bits>*{position:absolute;rotate:var(--r);animation:drift 7s ease-in-out infinite alternate}
+.bits .bag{width:62%;right:2%;top:3%;--r:4deg}
+.note{z-index:2;right:12%;bottom:19%;margin:0;padding:15px 26px 17px;border-radius:40px;background:#f59bab;color:var(--deep);font:700 clamp(15px,1.45vw,21px)/1.2 Unbounded,sans-serif;letter-spacing:-.045em;text-align:center;--r:-4deg;animation-duration:7.5s;animation-delay:-1.5s}
+.note::after{content:"";position:absolute;left:34px;top:calc(100% - 9px);width:30px;height:26px;background:#f59bab;clip-path:polygon(0 0,100% 0,8% 100%)}
+.rating{z-index:2;left:-21%;top:13%;margin:0;padding:13px 18px 14px;border-radius:22px;background:var(--deep);color:var(--blush);font-weight:600;font-size:clamp(14px,1.2vw,17px);line-height:1.3;--r:5deg;animation-duration:8.5s;animation-delay:-5s}
+.rating svg{display:block;width:clamp(104px,9.2vw,132px);height:auto;margin-top:6px;fill:#ffc53d}
+@keyframes drift{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+
+.how{background:var(--blush);padding-block:clamp(40px,3.2vw,48px) clamp(44px,3.6vw,54px)}
+.how h2{color:var(--cherry);text-align:center;font-size:clamp(28px,3.3vw,50px)}.how .stems,.how .bunch{max-width:840px;margin-inline:auto}
+.stems{display:block;overflow:visible;width:100%;height:auto;margin-top:14px;fill:none;stroke:var(--stem);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.stems .leaf{fill:var(--stem);stroke:none}.stems .vein{stroke:#a9c795;stroke-width:3}
+.bunch{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.bunch section{text-align:center}
+.bunch section:nth-child(2){padding-top:34px}
+.ball{position:relative;z-index:1;width:100%;max-width:226px;aspect-ratio:1;margin:0 auto 16px;border-radius:50%;background:var(--cherry);overflow:hidden}
+.ball>img{position:absolute}
+.ball .eve{width:94%;left:3%;bottom:-3%}
+.bunch h3{font-size:21px;color:var(--cherry)}
+.bunch p{margin:8px auto 0;max-width:30ch;font-size:16px;line-height:1.45;text-wrap:balance}
+
+.try{background:var(--deep);color:var(--blush);overflow:hidden}
+.try .in{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,520px) minmax(230px,1fr);gap:clamp(18px,3vw,48px);align-items:center;min-height:720px}
+.try h2{font-size:clamp(28px,2.9vw,42px);margin-bottom:26px}
+.opts{display:grid;justify-items:start}
+.opts button{min-height:52px;padding:0 0 4px;border:0;background:none;color:#e79aa8;font:500 clamp(22px,2.1vw,30px)/1.2 Unbounded,sans-serif;letter-spacing:-.04em;cursor:pointer}
+.opts button:hover{color:#fff}
+.opts button[aria-pressed=true]{color:#fff;text-decoration:underline;text-decoration-color:#ff3b62;text-decoration-thickness:5px;text-underline-offset:9px}
+.stage{position:relative;align-self:end;height:680px;display:flex;align-items:flex-end;justify-content:center}
+.stage::before{content:"";position:absolute;left:50%;top:50%;width:min(100%,520px);aspect-ratio:1;border-radius:50%;background:var(--cherry);transform:translate(-50%,-50%)}
+.stage img{position:relative;width:auto;max-width:100%;height:auto;max-height:630px}
+.stage img.stand{margin-bottom:22px}
+.res h3{font-size:clamp(20px,1.9vw,28px);line-height:1.2;overflow-wrap:break-word}
+.res p{margin-top:12px;max-width:28ch}
+
+.faq{background:#fff;padding-block:clamp(56px,7vw,104px)}
+.faq h2{color:var(--cherry);margin-bottom:clamp(28px,3.4vw,50px)}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(30px,6vw,100px)}
+.qa h3{font:600 21px/1.3 Onest,sans-serif;letter-spacing:-.01em;margin-bottom:8px}
+.qa p{max-width:54ch}
+
+.end{color:var(--blush);overflow:hidden}
+.end>.in{padding-block:clamp(56px,6vw,96px)}
+.end>.in>div{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:30px 60px}
+.end .get{flex:0 1 420px}
+.end h2{font-size:clamp(36px,5vw,72px)}
+footer{color:var(--blush);font-size:16px;line-height:1.5}
+footer .in>*{border-top:1px solid #d56b80}
+.map{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:36px 40px;padding-block:44px 40px}
+.map .logo{margin-bottom:14px}
+.map p{margin:0;max-width:36ch}
+.map h3{font-family:inherit;font-weight:600;font-size:16px;letter-spacing:0;margin-bottom:6px}
+.map nav a{display:flex;align-items:center;min-height:44px;width:fit-content;text-decoration:none}
+.map nav a:hover{text-decoration:underline;text-underline-offset:5px}
+footer .legal{margin:0;padding-block:20px 26px;font-size:15px}
+/* the two cherries from the account page (mascot.js) stand next to "Good to know" and follow the pointer */
+.withduo{position:relative}.pair{position:absolute;right:10px;bottom:-30px;width:234px;overflow:visible;pointer-events:none}.pair .duo{display:inline;--in:6px}.pair .duo.r{--in:-6px}
+.pair .pupil{transform:translate(var(--x,var(--in)),var(--y,3px));transition:transform .15s ease-out}.pair .lid{opacity:0}.pair .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+@media(max-width:1100px){.pair{width:145px;bottom:-22px}}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+@media(max-width:860px){.pair{display:none}
+
+.top nav{display:none}.top{min-height:72px;gap:12px}.logo{font-size:25px}.btn.s{padding:0 14px}
+h1{font-size:11.6vw;white-space:normal;text-align:left;margin-top:14px}
+.cast{grid-template-columns:1fr;margin-top:18px;gap:0}
+.get .btn{font-size:21px}.say{padding-bottom:26px;padding-top:0}.say p{max-width:34ch}
+.duo{max-width:480px;margin-inline:auto}
+.bits{display:none}
+.stems{display:none}.bunch{grid-template-columns:1fr;gap:28px;margin-top:24px}.bunch section:nth-child(2){padding-top:0}.ball{max-width:190px}
+.try .in{grid-template-columns:1fr;gap:20px;padding-block:52px 0;min-height:0}
+.opts{display:flex;flex-wrap:wrap;gap:4px 20px}.opts button{font-size:21px}
+.stage{order:3;height:auto;min-height:440px}.stage img{max-height:470px;width:auto}
+.qa{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}.map>div{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in">
+<header class="top"><a class="logo" href="#main"><svg aria-hidden="true" viewBox="3 1 42 45"><path d="M24 17v-2.5c0-2.5 4-3 4-6.5a4 4 0 1 0-8 0M24 17C19 19 13 24 12 31M24 17c5 2 11 7 12 14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="37" r="8" fill="currentColor"/><circle cx="36" cy="37" r="8" fill="currentColor"/></svg>Gilas</a><nav aria-label="Main menu"><a href="#how">How it works</a><a href="#try">Try it</a><a href="#questions">Questions</a></nav><a class="btn s" href="app.html">Open the web app<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></header>
+<main id="main">
+<h1>Cherry-picked outfits</h1>
+<div class="cast">
+<div class="say"><p>Your personal styling companion, helping you find the right outfit for every mood, moment and occasion.</p><div class="get"><span class="shop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Coming soon</small>App Store</span></span><span class="shop"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#00c3ff" d="M3.2 1.6C2.8 1.900 2.600 2.400 2.600 3v18c0 .6.2 1.100.6 1.400L13 12z"/><path fill="#00e27a" d="M16.500 8.500 5 1.900c-.7-.4-1.300-.5-1.800-.3L13 12z"/><path fill="#ff3a4a" d="M16.500 15.500 5 22.100c-.7.4-1.300.5-1.800.3L13 12z"/><path fill="#ffce00" d="M16.500 8.500 13 12l3.500 3.500 4-2.300c1-.6 1-1.800 0-2.400z"/></svg><span><small>Coming soon</small>Google Play</span></span><a class="btn" href="app.html">Open the web app<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></div>
+<div class="duo"><img src="images/woman-coat.webp" width="576" height="1015" alt="Brunette woman in white sunglasses, a camel trench coat and a cream shirt, holding a chain bag" class="her"><img src="images/man-jacket.webp" width="839" height="1094" alt="Man in a brown jacket, navy knit and light jeans" class="him"></div>
+<div class="bits"><img src="images/mini-bag.webp" width="485" height="784" alt="Pink mini bag with a gold chain" class="bag"><p class="rating">My look today<svg viewBox="0 0 124 24" role="img" aria-label="Five stars"><g transform="translate(0 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g><g transform="translate(25 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g><g transform="translate(50 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g><g transform="translate(75 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g><g transform="translate(100 0)"><path d="M12 2.3l2.95 6.2 6.8.9-4.98 4.7 1.25 6.75L12 17.55l-6.02 3.3 1.25-6.75L2.25 9.4l6.8-.9z"/></g></svg></p><p class="note">Styles that<br>feel like you</p></div>
+</div>
+</main>
+</div></div>
+
+<div class="how light" id="how"><div class="in">
+<h2>Your style in three steps</h2>
+<svg class="stems" viewBox="0 10 1200 195" aria-hidden="true"><path d="M600 100V92C600 76 628 72 628 48A28 28 0 1 0 572 48"/><path d="M187 205C255 136 470 108 600 100C730 108 945 136 1013 205"/><path d="M600 100C593 145 605 195 600 273"/><path class="leaf" transform="rotate(8 604 98) translate(16 0)" d="M604 98C632 38 706 14 768 34C746 92 672 124 604 98Z"/><path class="vein" transform="rotate(8 604 98) translate(16 0)" d="M622 91C660 76 698 58 734 46"/></svg>
+<div class="bunch">
+<section><div class="ball"><img src="images/jeans.webp" alt="Blue jeans" style="width:58%;left:39%;top:15%;transform:rotate(7deg)"><img src="images/tee.webp" alt="White T-shirt" style="width:45%;left:9%;top:15%;transform:rotate(-7deg)"><img src="images/man-shoes.webp" alt="Brown leather shoes" style="width:40%;left:29%;top:59%;transform:rotate(-4deg)"></div><h3>Snap your clothes</h3><p>Add photos of the clothes you already own.</p></section>
+<section><div class="ball"><img src="images/party.webp" alt="Brunette woman in a black sequin party set" style="width:40%;left:2%;top:26%;transform:rotate(-5deg)"><img src="images/man-walk.webp" alt="Man in a long black coat" style="width:28%;left:65%;top:17%;transform:rotate(5deg)"><img src="images/man-hero.webp" alt="Man in sunglasses, a navy coat and a cherry red knit" style="width:52%;left:25%;top:12%"></div><h3>Get your looks</h3><p>Get outfit ideas inspired by your personal style, the weather and your plans.</p></section>
+<section><div class="ball"><img src="images/evening.webp" alt="Brunette woman in a glossy cherry coat" class="eve"></div><h3>Plan the night before</h3><p>Preview tomorrow’s outfits tonight and wake up knowing what to wear.</p></section>
+</div></div></div>
+
+<div class="try" id="try"><div class="in">
+<div><h2>Where are you going?</h2><div class="opts" role="group" aria-label="Event" id="opts"></div></div>
+<div class="stage"><img id="look" src="images/cafe.webp" alt=""></div>
+<div class="res" aria-live="polite"><h3 id="rn"></h3><p id="rw"></p></div>
+</div></div>
+
+<div class="faq light" id="questions"><div class="in"><div class="withduo"><h2>Good to know</h2></div><div class="qa">
+<section id="everyone"><h3>Who is Gilas for?</h3><p>Everyone. Gilas works with the clothes you own, whether they come from the women’s section, the men’s section or both.</p></section>
+<section><h3>How many clothes do I need?</h3><p>A top, a bottom and a pair of shoes are enough for a first look. The more you add, the more the looks change.</p></section>
+<section id="your-photo"><h3>Do I need a photo of myself?</h3><p>No. Your height, size and favourite styles are enough. A photo is optional.</p></section>
+<section><h3>What if I don’t like the looks?</h3><p>Press “I want something else” and choose the event, style, colour or one item yourself. You get new looks, and the stylist learns your taste.</p></section>
+<section><h3>Do I have to buy new clothes?</h3><p>No. Every look is put together only from clothes you already own.</p></section>
+<section id="your-data"><h3>Can I delete my data?</h3><p>Yes. You can permanently delete all your photos and data from your profile.</p></section>
+</div></div></div>
+
+<div class="end"><div class="in"><div><h2>Find your fit.<br>Feel your best.</h2><div class="get"><span class="shop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Coming soon</small>App Store</span></span><span class="shop"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#00c3ff" d="M3.2 1.6C2.8 1.900 2.600 2.400 2.600 3v18c0 .6.2 1.100.6 1.400L13 12z"/><path fill="#00e27a" d="M16.500 8.500 5 1.900c-.7-.4-1.300-.5-1.800-.3L13 12z"/><path fill="#ff3a4a" d="M16.500 15.500 5 22.100c-.7.4-1.300.5-1.800.3L13 12z"/><path fill="#ffce00" d="M16.500 8.500 13 12l3.500 3.500 4-2.300c1-.6 1-1.800 0-2.400z"/></svg><span><small>Coming soon</small>Google Play</span></span><a class="btn" href="app.html">Open the web app<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></div></div></div>
+<footer><div class="in">
+<div class="map">
+<div><a class="logo" href="#main">Gilas</a><p>Your personal styling companion for every mood, moment and occasion.</p></div>
+<nav aria-label="Explore"><h3>Explore</h3><a href="#how">How it works</a><a href="#try">Try it</a><a href="#questions">Questions</a></nav>
+<nav aria-label="Web app"><h3>Web app</h3><a href="app.html#today">Today</a><a href="app.html#tomorrow">Tomorrow</a><a href="app.html#wardrobe">Wardrobe</a><a href="app.html#profile">Profile</a></nav>
+<nav aria-label="Help"><h3>Help</h3><a href="#everyone">Who Gilas is for</a><a href="#your-photo">Do I need a photo?</a><a href="#your-data">Deleting your data</a></nav>
+</div>
+<p class="legal">© 2026 Gilas. All rights reserved.</p>
+</div></footer>
+<script src="mascot.js"></script>
+<script>
+document.querySelector('.withduo').insertAdjacentHTML('beforeend', PAIR);
+{
+// event: [photo, name, reason, full-length figure?]
+const LOOKS = {
+  'Class': ['student', 'Green varsity knit, brown skirt', 'Relaxed enough for a long day of lectures, and the striped trim keeps it smart.'],
+  'Work': ['man-work', 'Pinstripe suit, olive knit', 'Sharp shoulders with a soft knit instead of a tie. Smart, but not stiff.'],
+  'Café': ['cafe', 'Cherry knit, light jeans', 'The red knit does all the work, so everything else stays light.'],
+  'Walk': ['man-walk', 'Long black coat, light sneakers', 'The long coat keeps the wind out, and sneakers are easy to walk in.', true],
+  'Birthday': ['party', 'Black sequin party set', 'Sequins catch the light, so a fine necklace and small earrings are enough.'],
+  'Date': ['date-pair', 'Fitted black dress, small hoops', 'Simple, close-fitting and easy to sit through dinner in. His soft blazer over black keeps the pair in step.']
+};
+const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+
+const show = event => {
+  const [photo, name, why, standing] = LOOKS[event];
+  $('#look').src = `images/${photo}.webp`;
+  $('#look').alt = name;
+  $('#look').className = standing ? 'stand' : '';
+  $('#rn').textContent = name;
+  $('#rw').textContent = why;
+  all('#opts button').forEach(b => b.setAttribute('aria-pressed', b.textContent === event));
+};
+$('#opts').innerHTML = Object.keys(LOOKS).map(e => `<button type="button">${e}</button>`).join('');
+all('#opts button').forEach(b => b.addEventListener('click', () => show(b.textContent)));
+show('Birthday');
+}
+</script>
+</body>
+</html>
