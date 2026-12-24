@@ -1,4 +1,4 @@
-:root{color-scheme:light;--cherry:#980528;--deep:#4d0014;--blush:#ffe1e5;--rose:#f59bab;--ink:#2b0710;--page:#fff3f4;--card:#ffd3da}
+:root{color-scheme:light;--cherry:#980528;--deep:#4d0014;--blush:#ffe1e5;--rose:#f59bab;--ink:#2b0710;--page:#fff3f4;--card:#ffd3da;--stem:#3f6b2c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.logo{margin:0;font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:-.045em;line-height:1.1}
@@ -150,6 +150,11 @@ dialog::backdrop{background:rgba(45,0,12,.72)}
 dialog h2{color:var(--cherry);margin-bottom:20px}
 dialog .btn,dialog .btn.btn.line{background:#fff;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
 dialog .btn:hover,dialog .btn:active,dialog .btn.btn.line:hover,dialog .btn.btn.line:active{background:var(--deep);color:#fff}
+/* in a dialog the green button on the right keeps the change; deleting stands apart on the left */
+dialog .end{justify-content:flex-end}dialog .first-left{margin-right:auto}
+dialog form .btn:not(.line){background:var(--stem);color:#fff;box-shadow:none}dialog form .btn:not(.line):hover,dialog form .btn:not(.line):active{background:#2f5220}
+dialog .btn svg{width:18px;height:18px;margin-right:7px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog #del{padding:0 12px 0 8px;margin-left:-8px;color:var(--cherry);background:none;box-shadow:none}dialog #del:hover,dialog #del:active{background:var(--blush);color:var(--cherry)}
 dialog form{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .shot{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center}
 .shot .pic{display:grid;place-items:center;height:240px;border-radius:26px 26px 26px 6px;background:var(--rose);overflow:hidden}

@@ -375,7 +375,7 @@ function weatherDialog(offset) {
     <label class="f">Temperature: <output id="deg">${w.temp}°</output><input id="temp" name="temp" type="range" min="-10" max="40" value="${w.temp}"></label>
     <fieldset><legend>Sky</legend>${chips('sky', Object.entries(SKY), w.sky)}</fieldset>
     ${chips('wind', [['1', 'Windy']], w.wind ? '1' : '', 'checkbox')}
-    <div class="row"><button class="btn">Use this weather</button><button class="btn line" type="button" id="live">Use live weather</button><button class="btn line" type="button" data-close>Cancel</button></div></form>`);
+    <div class="row end"><button class="btn line first-left" type="button" id="live">Use live weather</button><button class="btn line" type="button" data-close>Cancel</button><button class="btn">Use this weather</button></div></form>`);
   $('#temp').oninput = e => { $('#deg').textContent = e.target.value + '°'; };
   const done = () => { looks[offset] = null; save(); dialog.close(); drawDay(offset); };
   onForm(async f => {
@@ -396,7 +396,7 @@ function elseDialog(offset) {
     <fieldset><legend>Style</legend>${chips('style', [['', 'Any'], ...STYLES.map(s => [s, s])], wish.style || '')}</fieldset>
     <fieldset><legend>A colour I want</legend>${colourChips(wish.colour || '', true)}</fieldset>
     <fieldset><legend>One thing I must wear</legend><div class="must"><label><input type="radio" name="must" value=""${wish.must ? '' : ' checked'}><span>Nothing</span></label>${state.items.map(i => `<label><input type="radio" name="must" value="${esc(i.id)}"${wish.must === i.id ? ' checked' : ''}><span><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"></span></label>`).join('')}</div></fieldset>
-    <div class="row"><button class="btn">Show new looks</button><button class="btn line" type="button" data-close>Cancel</button></div></form>`);
+    <div class="row end"><button class="btn line" type="button" data-close>Cancel</button><button class="btn">Show new looks</button></div></form>`);
   onForm(f => {
     day.event = f.get('event'); day.wish = { style: f.get('style'), colour: f.get('colour'), must: f.get('must') };
     newLooks(offset); save(); dialog.close(); drawDay(offset); $('.looks')?.scrollIntoView({ block: 'nearest' });
@@ -408,7 +408,7 @@ function swapDialog(offset, n) {
   const look = looks[offset][n], ask = askOf(offset);
   const types = ORDER.filter(t => look[t] || (['outer', 'bag', 'extra'].includes(t) && state.items.some(i => i.type === t)));
   show(`<h2>Change a piece</h2><form>${types.map(t => `<fieldset><legend>${TYPE_ONE[t]}</legend><div class="must">${['outer', 'bag', 'extra'].includes(t) ? `<label><input type="radio" name="${t}" value=""${look[t] ? '' : ' checked'}><span>None</span></label>` : ''}${state.items.filter(i => i.type === t).sort((a, b) => (b === look[t]) - (a === look[t])).map(i => `<label><input type="radio" name="${t}" value="${esc(i.id)}"${i === look[t] ? ' checked' : ''}><span><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"></span></label>`).join('')}</div></fieldset>`).join('')}
-    <div class="row stick"><button class="btn">Update the look</button><button class="btn line" type="button" data-close>Cancel</button></div></form>`);
+    <div class="row end stick"><button class="btn line" type="button" data-close>Cancel</button><button class="btn">Update the look</button></div></form>`);
   onForm(f => {
     const pieces = {};
     types.forEach(t => { pieces[t] = state.items.find(i => i.id === f.get(t)); });
@@ -430,6 +430,7 @@ const isSample = item => SAMPLE.some(i => i.id === item.id);
 const setSamples = wear => { state.wear = wear; state.answered.wear = true; state.items = [...state.items.filter(i => !isSample(i)), ...samplesFor(wear)]; changed(); };
 // the first look needs a top, a bottom and shoes; a dress stands for the first two
 const FIRST = [['top', 'Add a top', 'images/items/stripes.webp'], ['bottom', 'Add a bottom', 'images/items/jeans.webp'], ['shoes', 'Add shoes', 'images/items/loafers.webp']];
+const BIN = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.8 12.500h9.400L17.500 7M10 11v5M14 11v5"/></svg>';
 const firstPieces = () => {
   const left = FIRST.filter(([type]) => !ownPiece(type)).length;
   if (!left) return '';
@@ -461,14 +462,10 @@ function drawWardrobe() {
     const list = state.items.filter(matches), all = state.items.length;
     $('#many').textContent = `${list.length === all ? all : `${list.length} of ${all}`} ${all === 1 ? 'item' : 'items'}`;
     $$('.find select').forEach(s => s.classList.toggle('on', !!s.value));
-    $('#found').innerHTML = !all ? '' : list.length ? `<div class="grid">${list.map(i => `<div class="piece"><button class="item" type="button" data-id="${esc(i.id)}"><img src="${esc(i.img)}" alt="" loading="lazy">${esc(i.name)}<small>${capital(i.colour)}</small></button><button class="bin" type="button" data-bin="${esc(i.id)}" aria-label="Remove ${esc(i.name)}" title="Remove"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.8 12.500h9.400L17.500 7M10 11v5M14 11v5"/></svg></button></div>`).join('')}</div>`
+    $('#found').innerHTML = !all ? '' : list.length ? `<div class="grid">${list.map(i => `<div class="piece"><button class="item" type="button" data-id="${esc(i.id)}"><img src="${esc(i.img)}" alt="" loading="lazy">${esc(i.name)}<small>${capital(i.colour)}</small></button><button class="bin" type="button" data-bin="${esc(i.id)}" aria-label="Remove ${esc(i.name)}" title="Remove">${BIN}</button></div>`).join('')}</div>`
       : '<div class="empty go"><h2>Nothing matches</h2><p>Try another word or fewer filters.</p><button class="btn" type="button" id="reset">Show all clothes</button></div>';
     $$('.item').forEach(b => b.onclick = () => itemDialog(state.items.find(i => i.id === b.dataset.id)));
-    $$('[data-bin]').forEach(b => b.onclick = () => {
-      const at = state.items.findIndex(i => i.id === b.dataset.bin), gone = state.items[at], owner = state;
-      state.items = state.items.filter(i => i !== gone); changed(); drawWardrobe();
-      toast(`${gone.name} removed`, () => { if (state !== owner) return; state.items.splice(at, 0, gone); changed(); draw(); });
-    });
+    $$('[data-bin]').forEach(b => b.onclick = () => removeItem(state.items.find(i => i.id === b.dataset.bin)));
     $$('[data-kind]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === find.type));
     if ($('#reset')) $('#reset').onclick = () => { find = anything(); drawWardrobe(); $('.find input').focus(); };
   };
@@ -480,6 +477,12 @@ function drawWardrobe() {
 }
 const changed = () => { looks[0] = looks[1] = null; save(); };
 
+// takes a piece out of the wardrobe at once; "Undo" in the message puts it back
+function removeItem(item) {
+  const at = state.items.indexOf(item), owner = state;
+  state.items = state.items.filter(i => i !== item); changed(); draw();
+  toast(`${item.name} removed`, () => { if (state !== owner) return; state.items.splice(at, 0, item); changed(); draw(); });
+}
 function itemDialog(item, type = 'top') {
   let photo = null, mask = null;
   show(`<h2>${item ? 'Edit item' : 'Add clothes'}</h2><form>
@@ -490,7 +493,7 @@ function itemDialog(item, type = 'top') {
     <fieldset><legend>Colour</legend>${colourChips(item?.colour || 'white')}</fieldset>
     <div class="fields"><fieldset><legend>How warm</legend>${chips('warm', Object.entries(WARM), String(item?.warm || 2))}</fieldset>
     <fieldset><legend>How dressy</legend>${chips('dressy', Object.entries(DRESSY), String(item?.dressy || 1))}</fieldset></div>
-    <div class="row"><button class="btn" id="keep"${item ? '' : ' disabled'}>${item ? 'Save' : 'Add to wardrobe'}</button><button class="btn line" type="button" data-close>Cancel</button>${item ? '<button class="btn line" type="button" id="del" style="margin-left:auto;color:var(--cherry)">Delete</button>' : ''}</div></form>`);
+    <div class="row end">${item ? `<button class="btn line first-left" type="button" id="del">${BIN}Delete</button>` : ''}<button class="btn line" type="button" data-close>Cancel</button><button class="btn" id="keep"${item ? '' : ' disabled'}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>${item ? 'Save' : 'Add to wardrobe'}</button></div></form>`);
 
   if (!item) {
     cutter.load().then(cutter.loadEye).catch(() => {});   // gets the models ready while a photo is being chosen
@@ -542,10 +545,7 @@ function itemDialog(item, type = 'top') {
     drop.ondragleave = () => drop.classList.remove('over');
     drop.ondrop = e => { e.preventDefault(); take(e.dataTransfer.files[0]); };
   }
-  if ($('#del')) $('#del').onclick = e => {
-    if (e.target.dataset.sure) { state.items = state.items.filter(i => i !== item); changed(); dialog.close(); draw(); toast(`${item.name} deleted`); }
-    else { e.target.dataset.sure = 1; e.target.textContent = 'Delete for good?'; }
-  };
+  if ($('#del')) $('#del').onclick = () => { dialog.close(); removeItem(item); };
   onForm(f => {
     const wasReady = firstReady(), type = f.get('type'), colour = f.get('colour');
     const data = { type, colour, warm: +f.get('warm'), dressy: +f.get('dressy'), name: f.get('name').trim() || `${colour[0].toUpperCase() + colour.slice(1)} ${TYPE_ONE[type].toLowerCase()}` };
