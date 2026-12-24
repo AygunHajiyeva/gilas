@@ -134,10 +134,6 @@ dialog .chips label span{background:var(--blush)}dialog .chips input:checked+spa
 .box{padding:28px;border-radius:34px 34px 34px 8px;background:var(--card)}
 .box h2{color:var(--cherry);margin-bottom:18px}.box fieldset+fieldset{margin-top:22px}
 .box .chips label span{background:#fff}.box .chips input:checked+span{background:var(--deep)}
-.taste ul{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;list-style:none;margin:20px 0;padding:0;font-weight:600;line-height:1.3;text-align:center}
-.taste li img{width:100%;height:150px;object-fit:contain;margin-bottom:10px}
-.taste .btn{margin-top:18px}
-.tones{display:flex;flex-wrap:wrap;gap:8px 18px}.tones span{display:flex;align-items:center;gap:7px}.tones i{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px rgba(43,7,16,.25)}
 .me{display:grid;place-items:center;flex:none;width:96px;height:96px;border-radius:26px 26px 26px 6px;object-fit:cover;background:var(--cherry);color:var(--blush);font:700 40px Unbounded,sans-serif}
 .note{font-size:14px;color:#77505a}
 
@@ -238,7 +234,7 @@ nav{position:fixed;z-index:4;left:0;right:0;bottom:0;justify-content:space-aroun
 nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:4px 2px;font-size:13px}nav svg{width:24px;height:24px;margin:0}@media(max-width:430px){.acts{gap:8px}.acts .btn{width:48px;min-height:48px;border-radius:50%;padding:0;justify-content:center;font-size:0}.acts .btn svg{margin:0}}
 nav a[aria-current]{background:var(--blush)}
 .looks,.worn,.two,.hello,.shot,.cards{grid-template-columns:minmax(0,1fr)}.shot .fields{grid-template-columns:minmax(0,1fr)}.fields{gap:14px}
-.box{padding:22px 18px}.who{gap:16px}.me{width:92px;height:92px;font-size:40px;border-radius:26px 26px 26px 6px}.taste ul{grid-template-columns:1fr 1fr 1fr}.taste li img{height:104px}
+.box{padding:22px 18px}.who{gap:16px}.me{width:92px;height:92px;font-size:40px;border-radius:26px 26px 26px 6px}
 .look .pile{max-width:380px;width:100%;margin-inline:auto}
 .day,.pale{padding-top:22px}
 .find label{flex-basis:100%}.find div{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.find select{min-width:0;font-size:16px}

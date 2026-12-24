@@ -640,9 +640,6 @@ const drawTasks = () => {
 };
 function drawProfile() {
   const p = state.profile;
-  const top = Object.entries(state.likes).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
-  const items = top.map(([k]) => state.items.find(i => i.id === k)).filter(Boolean).slice(0, 5);
-  const colours = top.filter(([k]) => k.startsWith('colour:')).map(([k]) => k.slice(7)).slice(0, 4);
   view.innerHTML = `<div class="pale"><div class="in">
     <div class="who">${p.photo ? `<img class="me" src="${esc(p.photo)}" alt="You">` : `<span class="me" aria-hidden="true">${esc((p.name.trim()[0] || 'G').toUpperCase())}</span>`}
       <div><h1>${esc(p.name.trim() || 'My profile')}</h1><p>${esc(state.user.email)}</p>
@@ -660,9 +657,6 @@ function drawProfile() {
       <section class="box"><h2>My style</h2>
         ${prefs.wear()}${prefs.style()}${prefs.tone()}</section>
     </form>
-    <section class="box taste"><h2>My favourites</h2>${items.length ? `<p>Gilas noticed that you keep choosing these.</p><ul>${items.map(i => `<li><img src="${esc(i.img)}" alt="">${esc(i.name)}</li>`).join('')}</ul>
-      <p class="tones">Your colours: ${colours.map(c => `<span><i style="background:${COLOURS[c]}"></i>${c[0].toUpperCase() + c.slice(1)}</span>`).join('')}</p>`
-      : '<p>Wear and rate a few looks, and your favourite clothes and colours will appear here.</p><a class="btn" href="#today">See today’s looks</a>'}</section>
     <div class="row foot"><button class="link" type="button" id="wipe">Delete my account</button></div></div></div>`;
   $('#me').onsubmit = e => e.preventDefault();
   $('#me').onchange = async e => {
