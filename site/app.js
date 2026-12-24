@@ -157,7 +157,7 @@ function planDay(trip, at, not) {
 // everyday clothes that are not in the wardrobe, from the length of the trip and its weather; clothes only, no passport or charger
 const extrasOf = days => {
   const has = sky => days.some(d => d.weather.sky === sky), temps = days.map(d => d.weather.temp);
-  return [`Underwear and socks for ${days.length} ${days.length > 1 ? 'days' : 'day'}`, 'Pyjamas',
+  return [`Socks for ${days.length} ${days.length > 1 ? 'days' : 'day'}`, 'Pyjamas',
     has('rain') && 'Raincoat', (has('snow') || Math.min(...temps) < 6) && 'Warm hat and gloves', Math.max(...temps) > 22 && 'Sun hat', Math.max(...temps) > 25 && 'Swimwear'].filter(Boolean);
 };
 
