@@ -684,7 +684,11 @@ function drawProfile() {
   };
   if ($('#photo')) $('#photo').onchange = async e => {
     try {
-      const b = await createImageBitmap(e.target.files[0]), s = Math.min(b.width, b.height), c = Object.assign(document.createElement('canvas'), { width: 360, height: 360 });
+      const b = await createImageBitmap(e.target.files[0]);
+      toast('Looking at your photo…'); await new Promise(ok => setTimeout(ok, 60));
+      const alone = await avatar.badge(b).catch(() => null);   // only the person; the whole photo when there is no face in it
+      if (alone) { p.photo = alone; save(); toast('Your photo is ready'); if ($('#photo')) drawProfile(); return; }
+      const s = Math.min(b.width, b.height), c = Object.assign(document.createElement('canvas'), { width: 360, height: 360 });
       c.getContext('2d').drawImage(b, (b.width - s) / 2, (b.height - s) / 4, s, s, 0, 0, 360, 360); p.photo = c.toDataURL('image/jpeg', .85); save(); drawProfile();
     } catch { toast('That file couldn’t be opened. Try a JPG or PNG photo.'); }
   };
